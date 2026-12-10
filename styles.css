@@ -1,0 +1,35 @@
+/* BrightLingua — описание классов из примеров методички, чтобы их можно было видеть на страницах */
+
+.card.course {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    z-index: auto;
+}
+
+.card.feedback {
+    position: relative;
+    right: auto;
+    bottom: auto;
+}
+
+#main-container {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.card .table-responsive td.schedule,
+.card .table-responsive .price.schedule {
+    background-color: #ffd8a8;
+}
+
+.card .table-responsive thead .price,
+.card .table-responsive thead > tr.price > th {
+    color: #fff;
+}
+
+.enroll-form {
+    text-align: left;
+}
