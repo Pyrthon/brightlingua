@@ -1,35 +1,214 @@
-/* BrightLingua — описание классов из примеров методички, чтобы их можно было видеть на страницах */
+/* BrightLingua — таблица стилей сайта (л/р №3)
+ *
+ * Селекторы и свойства взяты из примера методического пособия
+ * и применены к элементам реальных страниц сайта:
+ *   body                 — оформление страницы целиком;
+ *   .card                — карточки;
+ *   .card.test-3         — баннер «Первое занятие — бесплатно»;
+ *   .card.test-4         — закреплённая карточка «Пробное занятие»;
+ *   .test                — бейдж и заголовок таблицы;
+ *   td.test-2            — выделенная ячейка с ценой;
+ *   .test.test-2         — ячейка с ценой в строке-заголовке;
+ *   thead .test, thead > tr.test > th — заголовок таблицы;
+ *   #main-container      — контейнер страницы;
+ *   .test-5              — блок ссылок в подвале;
+ *   .test-5 strong       — заголовок блока в подвале;
+ *   .test-6              — ссылка в подвале.
+ */
+
+/* ---------- 1. Тело страницы ---------- */
+
+body {
+    background-color: #f5f7fa;
+    color: #343a40;
+
+    margin-top: 0;
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+    /* same as "margin: 0;" */
+
+    padding: 0;
+    /* same as "padding: 0;" */
+
+    font-size: 16px;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+
+    line-height: 1.5;
+    text-align: left;
+}
+
+/* ---------- 2. Карточки ---------- */
+
+.card {
+    border-width: 1px;
+    border-style: solid;
+    border-color: #e1e5ea;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+    overflow: hidden;
+}
 
 .card.course {
     position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    z-index: auto;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card.feedback {
-    position: relative;
-    right: auto;
-    bottom: auto;
+.card.course:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(16, 24, 40, 0.14);
 }
+
+/* Баннер в шапке главной страницы */
+.card.test-3 {
+    border-width: 0;
+    border-left: 4px solid #0d6efd;
+    border-radius: 6px;
+    background-color: #e8f4ff;
+    box-shadow: none;
+}
+
+.card.test-3 .card-body {
+    background-color: transparent;
+    padding: 24px;
+}
+
+/* Блок «Пробное занятие» */
+.card.test-4 {
+    border-width: 1px;
+    border-color: #ffc107;
+    border-radius: 10px;
+    background-color: #fff8e1;
+    box-shadow: 0 6px 18px rgba(16, 24, 40, 0.18);
+}
+
+.card.test-4 .card-body {
+    background-color: transparent;
+}
+
+/* ---------- 3. Контейнер страницы ---------- */
 
 #main-container {
+    background-color: transparent;
     padding-top: 10px;
     padding-bottom: 10px;
 }
 
-.card .table-responsive td.schedule,
-.card .table-responsive .price.schedule {
-    background-color: #ffd8a8;
+/* ---------- 4. Таблицы ---------- */
+
+.test {
+    background-color: #0d6efd;
+    color: #ffffff;
 }
 
-.card .table-responsive thead .price,
-.card .table-responsive thead > tr.price > th {
-    color: #fff;
+td.test-2 {
+    background-color: #ffd8a8;
+    color: #7a4b00;
+    font-weight: 600;
 }
+
+.test.test-2 {
+    background-color: #b45309;
+    color: #ffffff;
+}
+
+thead .test,
+thead > tr.test > th {
+    background-color: #212529;
+    color: #ffffff;
+}
+
+/* ---------- 5. Подвал ---------- */
+
+.test-5 {
+    color: #f1f3f5;
+}
+
+.test-5 strong {
+    color: #ffc107;
+    display: block;
+}
+
+.test-6 {
+    color: #adb5bd;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.test-6:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ---------- 6. Кнопки, ссылки, значки ---------- */
+
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.price {
+    color: #0d6efd;
+    font-weight: 600;
+}
+
+/* ---------- 7. Форма записи ---------- */
 
 .enroll-form {
     text-align: left;
+}
+
+.enroll-form .form-control,
+.enroll-form .form-select {
+    border-radius: 6px;
+}
+
+/* ---------- 8. Навигация, подвал, заголовки ---------- */
+
+.navbar {
+    background-color: #212529;
+}
+
+.navbar .navbar-brand {
+    font-weight: 600;
+}
+
+footer {
+    background-color: #212529;
+    color: #f1f3f5;
+}
+
+.card-title {
+    font-weight: 600;
+}
+
+.lead {
+    color: #5a6472;
+}
+
+.breadcrumb {
+    background-color: #eef1f5;
+    padding: 12px 20px;
+    border-radius: 6px;
+}
+
+.alert {
+    border-radius: 8px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
 }
