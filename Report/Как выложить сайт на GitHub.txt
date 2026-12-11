@@ -1,0 +1,46 @@
+﻿КАК ВЫЛОЖИТЬ САЙТ НА GITHUB PAGES (лабораторная работа №4)
+==========================================================
+
+1. Зарегистрируйтесь на https://github.com (если аккаунта нет).
+2. Нажмите New repository.
+   - Repository name: brightlingua
+   - Видимость: Public (обязательно для бесплатного GitHub Pages)
+   - НЕ ставьте галочки README/.gitignore
+   - Create repository
+
+3. Откройте PowerShell в папке с сайтом:
+   cd "C:\Users\gnmza\OneDrive\Рабочий стол\РРП"
+
+4. Выполните команды (замените ВАШ_ЛОГИН):
+   $git = "C:\Program Files\Git\cmd\git.exe"
+   & $git remote add origin https://github.com/ВАШ_ЛОГИН/brightlingua.git
+   & $git branch -M main
+   & $git push -u origin main
+
+   При запросе логина/пароля введите логин GitHub и Personal Access Token
+   (Settings -> Developer settings -> Personal access tokens -> Tokens (classic)
+   -> Generate new token, права repo). Пароль от аккаунта не подойдёт.
+
+5. В репозитории: Settings -> Pages -> Source: "Deploy from a branch",
+   Branch: main, папка / (root), Save.
+
+6. Через 1-2 минуты сайт откроется по адресу:
+   https://ВАШ_ЛОГИН.github.io/brightlingua/
+
+7. Скопируйте этот адрес - он нужен в отчёте №4 и для привязки
+   счётчика Яндекс.Метрики (отчёт №5).
+
+8. Вставьте счётчик Яндекс.Метрики (для л/р №5):
+   - metrika.yandex.ru -> Добавить счётчик -> имя сайта, адрес из п.6
+   - Получите код счётчика
+   - Вставьте его перед </head> в КАЖДОМ .html-файле
+   - Затем: & $git add -A
+           & $git commit -m "Добавлен счётчик Яндекс.Метрики"
+           & $git push origin main
+
+ПРИМЕЧАНИЕ: папку Report (отчёты .docx и скриншоты) можно не выкладывать,
+она к сайту не относится. Если нужно - уберите её из индекса:
+   & $git rm -r --cached Report
+   echo "Report/" >> .gitignore
+   & $git commit -m "Отчёты вынесены из репозитория"
+   & $git push origin main
